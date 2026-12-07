@@ -59,11 +59,14 @@ def generate(request: PromptRequest):
             timeout=30
         )
 
-        if response.status_code != 200:
-            raise HTTPException(
-                status_code=502,
-                detail="AI provider request failed."
-            )
+       if response.status_code != 200:
+    print("Gemini Error Status:", response.status_code)
+    print("Gemini Error Details:", response.text[:1000])
+
+    raise HTTPException(
+        status_code=502,
+        detail=f"AI provider failed with status {response.status_code}"
+    )
 
         result = response.json()
 
